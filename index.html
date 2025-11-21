@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Qodebyte Digital Solution</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<!-- AOS -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+<!-- Swiper -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css"/>
+
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    "primary": "#0050FF",
+                    "accent": "#0AB1FF",
+                    "background-light": "#F5F7FA",
+                    "background-dark": "#0A0A0A",
+                    "card-light": "#FFFFFF",
+                    "card-dark": "#1A1A1A",
+                    "text-light": "#0A0A0A",
+                    "text-dark": "#F5F7FA",
+                    "text-muted-light": "#52525B",
+                    "text-muted-dark": "#A1A1AA",
+                },
+                fontFamily: {
+                    "display": ["Inter", "sans-serif"]
+                },
+                borderRadius: {
+                    "DEFAULT": "0.5rem",
+                    "lg": "0.75rem",
+                    "xl": "1rem",
+                    "full": "9999px"
+                },
+            },
+        },
+    }
+    </script>
+<style>
+    .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+    }
+    .hero-bg {
+        background-image: linear-gradient(135deg, #0AB1FF1A 0%, #0050FF1A 100%);
+    }
+    /* small override so AOS animations are smoother with Tailwind */
+    [data-aos] {
+      opacity: 0;
+      transition-property: opacity, transform;
+    }
+    [data-aos].aos-animate {
+      opacity: 1;
+    }
+
+    /* ---------- ADDED RESPONSIVE SNIPPET (paste integrated) ---------- */
+
+    /* Safe area support (iPhone X / notch) */
+    :root {
+      --safe-top: env(safe-area-inset-top);
+      --safe-bottom: env(safe-area-inset-bottom);
+    }
+    body { padding-top: calc(var(--safe-top)); padding-bottom: calc(var(--safe-bottom)); }
+
+    /* Slightly tighter hero heights on very small phones */
+    @media (max-width:420px) {
+      /* If you used a min-h utility on hero, this class reduces it on tiny screens */
+      .min-h-\[480px\] { min-height: 360px !important; }
+      h1 { font-size: clamp(1.4rem, 6vw, 2.2rem); } /* responsive heading */
+    }
+
+    /* Improve tap targets */
+    button, .btn, .w-full a { min-height: 44px; padding: .6rem 1rem; touch-action: manipulation; }
+
+    /* Ensure iframes and embedded maps remain responsive */
+    iframe { max-width:100%; height:auto; }
+
+    /* Avoid horizontal overflow from unexpected elements */
+    html, body { overflow-x: hidden; }
+
+    /* Slightly larger spacing in mobile nav */
+    #mobile-menu a, #mobile-panel a { padding: .9rem 0.75rem; font-size: 1rem; }
+
+    /* Ensure images don't cause layout shifts on slow connections */
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* Slight visual smoothing for shadows on mobile */
+    @media (max-width:640px) {
+      .shadow-sm { box-shadow: 0 6px 14px rgba(2,6,23,0.06); }
+    }
+
+    /* ---------- end snippet ---------- */
+</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+<div class="relative w-full flex flex-col">
+<a class="fixed bottom-6 right-6 z-50 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-110" href="#">
+<svg fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path><path d="M14.05 2a9 9 0 0 1 8 7.94"></path><path d="M14.05 6A5 5 0 0 1 18 10"></path></svg>
+</a>
+
+<header class="sticky top-0 z-40 w-full border-b border-gray-200/50 dark:border-gray-800/50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+  <div class="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+    <!-- left: logo + brand -->
+    <div class="flex items-center gap-3">
+      <!-- space for logo: user can replace src with their logo file -->
+      <a href="#" class="flex items-center gap-3">
+        <img id="site-logo" src="images/logo.PNG" alt="Qodebyte" style="height:48px;width:auto;object-fit:contain" onerror="this.style.display='none'"/>
+
+        <!-- fallback icon -->
+        
+      </a>
+    </div>
+
+    <!-- mobile toggle -->
+    <div class="flex items-center gap-4 md:hidden">
+      <button id="nav-toggle" aria-label="Open menu" class="inline-flex items-center justify-center rounded-md p-2 text-text-muted-light hover:bg-gray-100 dark:hover:bg-gray-800">
+        <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- nav (desktop) + CTA -->
+    <div class="hidden md:flex md:items-center md:gap-6">
+      <nav class="hidden items-center gap-8 md:flex">
+        <a class="text-sm font-medium hover:text-primary" href="/index.html">Home</a>
+        <a class="text-sm font-medium hover:text-primary" href="/about.html">About Us</a>
+        <a class="text-sm font-medium hover:text-primary" href="/service.html">Service</a>
+        <a class="text-sm font-medium hover:text-primary" href="/contact.html">Contact</a>
+      </nav>
+      <button class="min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-5 bg-primary text-white text-sm font-bold transition-opacity hover:opacity-90 md:flex">
+        <span class="truncate">Get a Free Quote</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- mobile menu -->
+  <div id="mobile-menu" class="md:hidden hidden border-t border-gray-200/50 dark:border-gray-800/50 bg-background-light/95 dark:bg-background-dark/95">
+    <div class="container mx-auto px-4 py-4">
+      <nav class="flex flex-col gap-2">
+        <a class="py-2 px-3 rounded hover:bg-gray-100 dark:hover:bg-gray-800" href="/about.html">Home</a>
+        <a class="py-2 px-3 rounded hover:bg-gray-100 dark:hover:bg-gray-800" href="/about.html">About Us</a>
+        <a class="py-2 px-3 rounded hover:bg-gray-100 dark:hover:bg-gray-800" href="/service.html">Service</a>
+        <a class="py-2 px-3 rounded hover:bg-gray-100 dark:hover:bg-gray-800" href="/contact.html">Contact</a>
+        <div class="mt-3">
+          <button class="w-full rounded-lg h-10 bg-primary text-white font-bold">Get a Free Quote</button>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="relative overflow-hidden py-20 sm:py-28 lg:py-32" data-aos="fade-up">
+    <div class="absolute inset-0 hero-bg"></div>
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <div class="max-w-4xl mx-auto">
+        <h1 class="text-4xl font-black tracking-tighter sm:text-5xl lg:text-6xl">
+          We Build Digital Solutions That Make You Stand Out.
+        </h1>
+        <!-- typewriter line -->
+        <h2 class="mt-6 text-lg text-text-muted-light dark:text-text-muted-dark sm:text-xl">
+          <span>Websites, </span>
+          <span id="typewriter" class="inline font-semibold text-primary"></span>
+        </h2>
+      </div>
+
+      <div class="mt-10 flex flex-wrap justify-center gap-4">
+        <button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-base font-bold transition-transform hover:scale-105">
+          <span class="truncate">Get a Free Quote</span>
+        </button>
+        <button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-[#25D366] text-white text-base font-bold transition-transform hover:scale-105 gap-2">
+          <svg fill="currentColor" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.894 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.371-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01s-.521.074-.792.372c-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"></path></svg>
+          <span class="truncate">Chat on WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 sm:py-24" id="services" data-aos="fade-up">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Our Services</h2>
+        <p class="mt-4 text-text-muted-light dark:text-text-muted-dark">We offer a complete suite of digital services to elevate your brand.</p>
+      </div>
+      <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="flex flex-col gap-4 rounded-xl border border-gray-200/80 dark:border-gray-800/80 bg-card-light dark:bg-card-dark p-6 text-center shadow-sm transition-all hover:shadow-lg hover:-translate-y-1">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
+            <span class="material-symbols-outlined text-3xl">devices</span>
+          </div>
+          <h3 class="text-lg font-bold">Web &amp; App Development</h3>
+          <p class="text-sm text-text-muted-light dark:text-text-muted-dark">High-performance websites and mobile apps with a focus on user experience and conversion.</p>
+        </div>
+        <div class="flex flex-col gap-4 rounded-xl border border-gray-200/80 dark:border-gray-800/80 bg-card-light dark:bg-card-dark p-6 text-center shadow-sm transition-all hover:shadow-lg hover:-translate-y-1">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
+            <span class="material-symbols-outlined text-3xl">palette</span>
+          </div>
+          <h3 class="text-lg font-bold">Graphics Subscription</h3>
+          <p class="text-sm text-text-muted-light dark:text-text-muted-dark">Unlimited design requests and revisions for a flat monthly fee.</p>
+        </div>
+        <div class="flex flex-col gap-4 rounded-xl border border-gray-200/80 dark:border-gray-800/80 bg-card-light dark:bg-card-dark p-6 text-center shadow-sm transition-all hover:shadow-lg hover:-translate-y-1">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
+            <span class="material-symbols-outlined text-3xl">movie</span>
+          </div>
+          <h3 class="text-lg font-bold">Video Editing</h3>
+          <p class="text-sm text-text-muted-light dark:text-text-muted-dark">Professional video editing to make your brand's content shine.</p>
+        </div>
+        <div class="flex flex-col gap-4 rounded-xl border border-gray-200/80 dark:border-gray-800/80 bg-card-light dark:bg-card-dark p-6 text-center shadow-sm transition-all hover:shadow-lg hover:-translate-y-1">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
+            <span class="material-symbols-outlined text-3xl">lightbulb</span>
+          </div>
+          <h3 class="text-lg font-bold">Branding &amp; Setup</h3>
+          <p class="text-sm text-text-muted-light dark:text-text-muted-dark">Comprehensive branding packages to establish a strong market presence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 sm:py-24 bg-card-light dark:bg-card-dark" data-aos="fade-up">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-left max-w-3xl mb-12">
+        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Why Choose Qodebyte?</h2>
+        <p class="mt-4 text-text-muted-light dark:text-text-muted-dark">We are dedicated to providing top-tier digital solutions that help your business grow and succeed in a competitive market.</p>
+      </div>
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="flex flex-col gap-3 rounded-lg bg-background-light dark:bg-background-dark p-6">
+          <span class="material-symbols-outlined text-primary text-3xl">rocket_launch</span>
+          <h3 class="text-lg font-bold">Fast Delivery</h3>
+          <p class="text-sm text-text-muted-light dark:text-text-muted-dark">We deliver high-quality work on time, every time, without compromising on quality.</p>
+        </div>
+        <div class="flex flex-col gap-3 rounded-lg bg-background-light dark:bg-background-dark p-6">
+          <span class="material-symbols-outlined text-primary text-3xl">brush</span>
+          <h3 class="text-lg font-bold">Clean UI/UX</h3>
+          <p class="text-sm text-text-muted-light dark:text-text-muted-dark">Our designs are modern, intuitive, and focused on providing the best user experience.</p>
+        </div>
+        <div class="flex flex-col gap-3 rounded-lg bg-background-light dark:bg-background-dark p-6">
+          <span class="material-symbols-outlined text-primary text-3xl">payments</span>
+          <h3 class="text-lg font-bold">Affordable Plans</h3>
+          <p class="text-sm text-text-muted-light dark:text-text-muted-dark">Get access to premium digital services with our flexible and budget-friendly plans.</p>
+        </div>
+        <div class="flex flex-col gap-3 rounded-lg bg-background-light dark:bg-background-dark p-6">
+          <span class="material-symbols-outlined text-primary text-3xl">headset_mic</span>
+          <h3 class="text-lg font-bold">Priority Support</h3>
+          <p class="text-sm text-text-muted-light dark:text-text-muted-dark">Our dedicated team is here to assist you at every step of your project.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 sm:py-24" id="portfolio" data-aos="fade-up">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Our Work</h2>
+        <p class="mt-4 text-text-muted-light dark:text-text-muted-dark">A glimpse into the quality and creativity we bring to every project.</p>
+      </div>
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="group relative overflow-hidden rounded-lg">
+          <img class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" data-alt="Screenshot of a corporate website design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdYBSzQG_vY5NN8B7a-1TweS1bgHMMEd7y5SqjQAzRI9gEFOTJMOZ2IFkogv9bz5QtJ9vo375lBdIvJjah6WBc6EMxPTHwjB8J80bjDGQP9KX5MMyW6sta3WbO1MV3kNjjwwr4meNFcdMTBMkcLJ9CKTW0CLnMQXVzRkWMjX4VTZD9TuCY-PCNiqMdNdrPnhLkkbkzVPf93IbjfdEOJO_Zts7jdZIDgVtTJhLy8i3-nWSkXOQ1MOHmf6oIBQlKcAbzoNtuebS6zqvm"/>
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+          <div class="absolute bottom-4 left-4 text-white">
+            <p class="font-bold">Corporate Website</p>
+            <p class="text-sm">Web Development</p>
+          </div>
+        </div>
+        <div class="group relative overflow-hidden rounded-lg">
+          <img class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" data-alt="A collection of branding graphics for a mobile app" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5IwgXCtphKUWEAyklYW-7TsHBIAbcx4FwP9oAjeZb5Xi0-ER_tMHcXJhAM4u9yjqMAi0nsmV3CPCLmB2NgIosQZdj0VohRCpE1Rh5IS_OQpUYROESvMObEWQhcPSaPeJ4Qe-ndakguIG1zq6mMHHw7P-_w9qpxI6PLcxT8FjkUmdF5XsQKyiZDHd2ZNnzcYBVr0LeEYzLQrhi2zEZLQmIAFkFrZ8SjMJl-do53AjiZtjpl2SHjIct6B-Zmy7jJUE--O9OIkeQI20F"/>
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+          <div class="absolute bottom-4 left-4 text-white">
+            <p class="font-bold">Mobile App Branding</p>
+            <p class="text-sm">Graphics Subscription</p>
+          </div>
+        </div>
+        <div class="group relative overflow-hidden rounded-lg">
+          <img class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" data-alt="A dashboard UI for a data analytics platform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJbB-cFb3-b2hmR_utDqw0z5Fm5ryOuQP986zArqXNkSoNh-KQBjl8SSPHvXClZDDWm9mjiJZy7X3fOlq0wm-AcIf56B6HJMqdzaaYQB7RBXSmfbS1XdETEUt0BnpNcb5rp3NZ5aJ1GhOHHshEc_kAlGB3OKWsUPZ2v4is17Vy3h-yq7fvo1C59zrWCaSAdGn5gzya2PX1LUP2qA3Z3-85PLOgWnK9cj-vm04i9Dcu9pZ1gatc_BKgThQ7ZzBjuHZUDXUerfD1NQqx"/>
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+          <div class="absolute bottom-4 left-4 text-white">
+            <p class="font-bold">Analytics Dashboard</p>
+            <p class="text-sm">Web Development</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-12 text-center">
+        <button class="flex mx-auto min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 border border-primary bg-transparent text-primary text-base font-bold transition-colors hover:bg-primary/10">
+          <span class="truncate">View Full Portfolio</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 sm:py-24" id="pricing" data-aos="fade-up">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Flexible Pricing Plans</h2>
+        <p class="mt-4 text-text-muted-light dark:text-text-muted-dark">Choose the perfect plan for your website needs. Simple, transparent, and affordable.</p>
+      </div>
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div class="flex flex-col rounded-xl border-2 border-primary/50 bg-card-light dark:bg-card-dark p-8 shadow-sm">
+          <h3 class="text-xl font-bold text-primary">Starter</h3>
+          <p class="mt-2 text-4xl font-bold">$499</p>
+          <p class="mt-2 text-sm text-text-muted-light dark:text-text-muted-dark">One-time payment</p>
+          <ul class="mt-8 space-y-3 text-text-muted-light dark:text-text-muted-dark">
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-base">check_circle</span>3-Page Website</li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-base">check_circle</span>Responsive Design</li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-base">check_circle</span>Contact Form</li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-base">check_circle</span>Basic SEO</li>
+          </ul>
+          <button class="mt-8 w-full rounded-lg h-11 bg-primary/10 text-primary font-bold hover:bg-primary/20">Choose Plan</button>
+        </div>
+        <div class="flex flex-col rounded-xl border-2 border-primary bg-card-light dark:bg-card-dark p-8 shadow-lg relative">
+          <span class="absolute top-0 -translate-y-1/2 rounded-full bg-primary px-3 py-1 text-sm font-semibold text-white">Most Popular</span>
+          <h3 class="text-xl font-bold text-primary">Standard</h3>
+          <p class="mt-2 text-4xl font-bold">$999</p>
+          <p class="mt-2 text-sm text-text-muted-light dark:text-text-muted-dark">One-time payment</p>
+          <ul class="mt-8 space-y-3 text-text-muted-light dark:text-text-muted-dark">
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-base">check_circle</span>5-8 Page Website</li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-base">check_circle</span>Custom Design</li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-base">check_circle</span>CMS Integration</li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-base">check_circle</span>Advanced SEO</li>
+          </ul>
+          <button class="mt-8 w-full rounded-lg h-11 bg-primary text-white font-bold hover:opacity-90">Choose Plan</button>
+        </div>
+        <div class="flex flex-col rounded-xl border-2 border-primary/50 bg-card-light dark:bg-card-dark p-8 shadow-sm">
+          <h3 class="text-xl font-bold text-primary">Premium</h3>
+          <p class="mt-2 text-4xl font-bold">$1999+</p>
+          <p class="mt-2 text-sm text-text-muted-light dark:text-text-muted-dark">One-time payment</p>
+          <ul class="mt-8 space-y-3 text-text-muted-light dark:text-text-muted-dark">
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-base">check_circle</span>10+ Page Website</li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-base">check_circle</span>E-commerce Functionality</li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-base">check_circle</span>API Integrations</li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-base">check_circle</span>Priority Support</li>
+          </ul>
+          <button class="mt-8 w-full rounded-lg h-11 bg-primary/10 text-primary font-bold hover:bg-primary/20">Choose Plan</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 sm:py-24 bg-card-light dark:bg-card-dark" data-aos="fade-up">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">How We Work</h2>
+        <p class="mt-4 text-text-muted-light dark:text-text-muted-dark">Our streamlined process ensures a smooth journey from idea to launch.</p>
+      </div>
+      <div class="relative grid grid-cols-1 gap-12 md:grid-cols-4">
+        <div class="absolute top-1/2 left-0 hidden w-full -translate-y-1/2 border-t-2 border-dashed border-primary/50 md:block"></div>
+        <div class="relative flex flex-col items-center text-center">
+          <div class="z-10 flex h-16 w-16 items-center justify-center rounded-full bg-primary text-white ring-8 ring-card-light dark:ring-card-dark">
+            <span class="material-symbols-outlined text-3xl">call</span>
+          </div>
+          <h3 class="mt-4 text-lg font-bold">1. Book a Call</h3>
+          <p class="mt-1 text-sm text-text-muted-light dark:text-text-muted-dark">Schedule a free consultation to discuss your project.</p>
+        </div>
+        <div class="relative flex flex-col items-center text-center">
+          <div class="z-10 flex h-16 w-16 items-center justify-center rounded-full bg-primary text-white ring-8 ring-card-light dark:ring-card-dark">
+            <span class="material-symbols-outlined text-3xl">share</span>
+          </div>
+          <h3 class="mt-4 text-lg font-bold">2. Share Your Idea</h3>
+          <p class="mt-1 text-sm text-text-muted-light dark:text-text-muted-dark">We'll brainstorm and refine your concept together.</p>
+        </div>
+        <div class="relative flex flex-col items-center text-center">
+          <div class="z-10 flex h-16 w-16 items-center justify-center rounded-full bg-primary text-white ring-8 ring-card-light dark:ring-card-dark">
+            <span class="material-symbols-outlined text-3xl">construction</span>
+          </div>
+          <h3 class="mt-4 text-lg font-bold">3. We Build</h3>
+          <p class="mt-1 text-sm text-text-muted-light dark:text-text-muted-dark">Our expert team gets to work, bringing your vision to life.</p>
+        </div>
+        <div class="relative flex flex-col items-center text-center">
+          <div class="z-10 flex h-16 w-16 items-center justify-center rounded-full bg-primary text-white ring-8 ring-card-light dark:ring-card-dark">
+            <span class="material-symbols-outlined text-3xl">task_alt</span>
+          </div>
+          <h3 class="mt-4 text-lg font-bold">4. Delivery &amp; Support</h3>
+          <p class="mt-1 text-sm text-text-muted-light dark:text-text-muted-dark">We deliver the final product and provide ongoing support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-primary py-20 sm:py-24" data-aos="fade-up">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative overflow-hidden rounded-xl">
+        <div class="absolute inset-0">
+          <img class="h-full w-full object-cover" data-alt="A modern digital agency office with people working" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSL5ZEpLy6wsw3UDPp53DrXLkMJoYcEekPTrTZBmSNUkCm_s7dhlJfdPw25PjWZz9rOx-HasbcnJI03qMRF1BmDVGny_ohosa1GWMkDHRNCNvYKkPdVDlroO0OTCjGmiTUrgwq7WDtUgp7NC-c1cLPsEJyJMTI5Y_YJlfzu2bIr4u45s-nNCntakk9HWsYLawfpTf5wgmCUj9aKW53mdm1QOwbmVPLCtrJ3lAnCBlt0BaIA7D-W9PL25P1NP_Bbeqhl5ktqueyuj_3"/>
+          <div class="absolute inset-0 bg-primary/80"></div>
+        </div>
+        <div class="relative z-10 p-12 text-center text-white">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Ready to Elevate Your Brand?</h2>
+          <p class="mt-4 max-w-2xl mx-auto text-white/90">Let's build something amazing together. Contact us today for a free consultation and see how we can help your business shine in the digital world.</p>
+          <div class="mt-10">
+            <button class="flex mx-auto min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-white text-primary text-base font-bold transition-transform hover:scale-105">
+              <span class="truncate">Get a Free Quote</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS: converted to Swiper slider -->
+  <section class="py-20 sm:py-24 bg-card-light dark:bg-card-dark" data-aos="fade-up">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">What Our Clients Say</h2>
+        <p class="mt-4 text-text-muted-light dark:text-text-muted-dark">Real stories from businesses we've helped to succeed.</p>
+      </div>
+
+      <!-- Swiper wrapper -->
+      <div class="swiper-container testimonials-swiper">
+        <div class="swiper-wrapper">
+          <!-- Slide 1 -->
+          <div class="swiper-slide">
+            <div class="flex flex-col justify-between rounded-xl bg-background-light dark:bg-background-dark p-6">
+              <div>
+                <div class="flex items-center text-yellow-400">
+                  <span class="material-symbols-outlined text-lg">star</span>
+                  <span class="material-symbols-outlined text-lg">star</span>
+                  <span class="material-symbols-outlined text-lg">star</span>
+                  <span class="material-symbols-outlined text-lg">star</span>
+                  <span class="material-symbols-outlined text-lg">star</span>
+                </div>
+                <blockquote class="mt-4 text-text-light dark:text-text-dark">"Qodebyte delivered a stunning website that exceeded our expectations. Their team was professional, responsive, and a pleasure to work with."</blockquote>
+              </div>
+              <div class="mt-6 flex items-center gap-4">
+                <img class="h-12 w-12 rounded-full object-cover" data-alt="Photo of Sarah L." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwNI0Hm6uMcq0mZ60d1RMP-avsCCKfnfCZjEFEa1v9usnt0hiJkdGezZ8x1z2u5CvH9M2wKkNvEzTAxHAmWTRZ92CdOnISk2ekxCGNbanTbQLBwtW7_MUoV6q5YQb7KUU9MNJOWzsqSQGh4lvfQCYX9fiPYo5PVZJ1P8wKt-25Vo2FVrGLsYktQ9-NG5ivzIJxF9e4GJsgWtiN2uX0ZJYLwksC1ngHB3hIZRlV0FzzVLQaeAWu5fS1XF1txpr_G0AXuZOQJQmEbaIJ"/>
+                <div>
+                  <p class="font-bold">Sarah L.</p>
+                  <p class="text-sm text-text-muted-light dark:text-text-muted-dark">CEO, Innovate Inc.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="swiper-slide">
+            <div class="flex flex-col justify-between rounded-xl bg-background-light dark:bg-background-dark p-6">
+              <div>
+                <div class="flex items-center text-yellow-400">
+                  <span class="material-symbols-outlined text-lg">star</span>
+                  <span class="material-symbols-outlined text-lg">star</span>
+                  <span class="material-symbols-outlined text-lg">star</span>
+                  <span class="material-symbols-outlined text-lg">star</span>
+                  <span class="material-symbols-outlined text-lg">star</span>
+                </div>
+                <blockquote class="mt-4 text-text-light dark:text-text-dark">"The graphics subscription is a game-changer for our marketing. High-quality designs, fast turnarounds, and incredible value."</blockquote>
+              </div>
+              <div class="mt-6 flex items-center gap-4">
+                <img class="h-12 w-12 rounded-full object-cover" data-alt="Photo of Michael B." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-fPuQpWaVgZ6elxG_ZQWkXwbhzfw4NDg3PLXW_fWq1VpLEfccs3JlCpwUvcIWMnn7KYrmfzNXnx1PWnknMPUyVpJZxGcd2nt9J9Ljc5ZsezpVC-mnwuI-gUhebfblWNUakYlhZg8KKbvJCvHioq720GJgaMtB6eGbdtKcMFA3aW873-Z7btC3SH9ER06RZ7HZJylUUsdlJ7gC45RfBNWKhe2byqyNwFNFKkc7KF5jPa3BpsfgQ1_5-h9kWU28E4bbKidSi7Zn7gSE"/>
+                <div>
+                  <p class="font-bold">Michael B.</p>
+                  <p class="text-sm text-text-muted-light dark:text-text-muted-dark">Marketing Director, Growth Co.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="swiper-slide">
+            <div class="flex flex-col justify-between rounded-xl bg-background-light dark:bg-background-dark p-6">
+              <div>
+                <div class="flex items-center text-yellow-400">
+                  <span class="material-symbols-outlined text-lg">star</span>
+                  <span class="material-symbols-outlined text-lg">star</span>
+                  <span class="material-symbols-outlined text-lg">star</span>
+                  <span class="material-symbols-outlined text-lg">star</span>
+                  <span class="material-symbols-outlined text-lg">star</span>
+                </div>
+                <blockquote class="mt-4 text-text-light dark:text-text-dark">"I was amazed by the speed and quality of the video editing. They transformed our raw footage into a polished, professional video."</blockquote>
+              </div>
+              <div class="mt-6 flex items-center gap-4">
+                <img class="h-12 w-12 rounded-full object-cover" data-alt="Photo of Emily R." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6eFncFTz1aC-bLERl95AASbCh9wSTsCZP4jpzfdrG-8wyXiJterHUvy12uirfFh0N6MdyaEjQTsZ82jSj_Eb6K4qiQRkOLaXgfkWmj99dpZAsnl_gXE0WzI8JVjqzuGmdl-Ucjz_4fYtTu6OYE9CLCFBW5-41Zxw3WZZuUlHdJVln3anw6X6zD4JJDpuGpBX8ZmOovaail2ja_FIPoGM6kdW6zu7JDpFWVNofRAb0Q52oX70MG5kTUN7GVeW0OtUELMP1LXTQTdb1"/>
+                <div>
+                  <p class="font-bold">Emily R.</p>
+                  <p class="text-sm text-text-muted-light dark:text-text-muted-dark">Founder, Creative Ventures</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- pagination & navigation -->
+        <div class="swiper-pagination mt-6"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bg-primary text-white" id="contact" data-aos="fade-up">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-5">
+      <div class="col-span-2 lg:col-span-2">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-3xl">hub</span>
+          <h2 class="text-xl font-bold">Qodebyte</h2>
+        </div>
+        <p class="mt-4 text-sm text-white/80 max-w-xs">Digital solutions that make you stand out.</p>
+      </div>
+      <div>
+        <h3 class="font-bold tracking-wider">Services</h3>
+        <ul class="mt-4 space-y-2 text-sm text-white/80">
+          <li><a class="hover:text-white" href="#">Web Development</a></li>
+          <li><a class="hover:text-white" href="#">Graphics Subscription</a></li>
+          <li><a class="hover:text-white" href="#">Video Editing</a></li>
+          <li><a class="hover:text-white" href="#">Branding</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold tracking-wider">Company</h3>
+        <ul class="mt-4 space-y-2 text-sm text-white/80">
+          <li><a class="hover:text-white" href="#">About Us</a></li>
+          <li><a class="hover:text-white" href="#">Portfolio</a></li>
+          <li><a class="hover:text-white" href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold tracking-wider">Contact</h3>
+        <ul class="mt-4 space-y-2 text-sm text-white/80">
+          <li><a class="hover:text-white" href="#">hello@qodebyte.com</a></li>
+          <li><a class="hover:text-white" href="#">+1 (555) 123-4567</a></li>
+        </ul>
+        <div class="flex mt-4 space-x-4">
+          <a class="text-white/80 hover:text-white" href="#"><svg fill="currentColor" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-3 7h-1.924c-.615 0-1.076.252-1.076.889v1.111h3l-.238 3h-2.762v8h-3v-8h-2v-3h2v-1.923c0-2.022 1.064-3.077 3.461-3.077h2.539v3z"></path></svg></a>
+          <a class="text-white/80 hover:text-white" href="#"><svg fill="currentColor" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616v.064c0 2.298 1.634 4.218 3.791 4.649-.418.113-.863.174-1.325.174-.304 0-.598-.03-.886-.084.618 1.933 2.411 3.328 4.545 3.364-1.623 1.274-3.666 2.032-5.891 2.032-.382 0-.76-.022-1.131-.066 2.099 1.348 4.594 2.138 7.24 2.138 8.688 0 13.44-7.203 13.44-13.448 0-.204-.005-.407-.013-.61a9.618 9.618 0 0 0 2.323-2.41z"></path></svg></a>
+          <a class="text-white/80 hover:text-white" href="#"><svg fill="currentColor" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.07 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.441 1.441 1.441 1.441-.645 1.441-1.441-.645-1.44-1.441-1.44z"></path></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-16 border-t border-white/20 pt-8 text-center text-sm text-white/80">
+      <p>© 2024 Qodebyte Digital Solution. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+</div>
+
+<!-- scripts: AOS + Swiper + small custom js -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+
+<script>
+  // ----- NAV TOGGLE -----
+  const navToggle = document.getElementById('nav-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+  navToggle && navToggle.addEventListener('click', () => {
+    if (mobileMenu.classList.contains('hidden')) {
+      mobileMenu.classList.remove('hidden');
+      iconOpen.classList.add('hidden');
+      iconClose.classList.remove('hidden');
+      navToggle.setAttribute('aria-label', 'Close menu');
+    } else {
+      mobileMenu.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+      navToggle.setAttribute('aria-label', 'Open menu');
+    }
+  });
+
+  // ----- AOS init -----
+  AOS.init({
+    duration: 700,
+    once: true, // animate only once
+    offset: 120,
+    easing: 'ease-out-cubic'
+  });
+
+  // ----- Swiper init (testimonials) -----
+  const testimonialsSwiper = new Swiper('.testimonials-swiper', {
+    slidesPerView: 1,
+    spaceBetween: 20,
+    loop: true,
+    autoplay: {
+      delay: 3500,
+      disableOnInteraction: false,
+    },
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+    },
+    breakpoints: {
+      768: {
+        slidesPerView: 2
+      },
+      1024: {
+        slidesPerView: 3
+      }
+    }
+  });
+
+  // ----- Typewriter (types once and stops) -----
+  (function() {
+    const fullWords = ["website", "graphics", "video editing"];
+    let phrase = fullWords.join(", ");
+    let i = 0;
+    const el = document.getElementById('typewriter');
+    function typeOnce() {
+      if (!el) return;
+      const speed = 60;
+      function step() {
+        if (i <= phrase.length) {
+          el.textContent = phrase.slice(0, i);
+          i++;
+          setTimeout(step, speed);
+        }
+      }
+      step();
+    }
+    document.addEventListener('DOMContentLoaded', () => { setTimeout(typeOnce, 600); });
+  })();
+
+  // Optional: if you want to set a logo image easily, drop file path into #site-logo src
+  // Example:
+  // document.getElementById('site-logo').src = '/assets/images/logo.png';
+</script>
+</body></html>

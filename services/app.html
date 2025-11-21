@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Qodebyte - Mobile App Development Services</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#0050FF",
+              "accent": "#0AB1FF",
+              "background-light": "#F5F7FA",
+              "background-dark": "#0A0A0A",
+              "text-dark": "#0A0A0A",
+              "text-light": "#FFFFFF"
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light text-text-dark font-display">
+<div class="relative w-full flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 w-full border-b border-gray-200/50 dark:border-gray-800/50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+  <div class="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+    <!-- left: logo + brand -->
+    <div class="flex items-center gap-3">
+      <!-- space for logo: user can replace src with their logo file -->
+      <a href="#" class="flex items-center gap-3">
+        <img id="site-logo" src="images/logo.PNG" alt="Qodebyte" style="height:48px;width:auto;object-fit:contain" onerror="this.style.display='none'"/>
+
+        <!-- fallback icon -->
+        
+      </a>
+    </div>
+
+    <!-- mobile toggle -->
+    <div class="flex items-center gap-4 md:hidden">
+      <button id="nav-toggle" aria-label="Open menu" class="inline-flex items-center justify-center rounded-md p-2 text-text-muted-light hover:bg-gray-100 dark:hover:bg-gray-800">
+        <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- nav (desktop) + CTA -->
+    <div class="hidden md:flex md:items-center md:gap-6">
+      <nav class="hidden items-center gap-8 md:flex">
+        <a class="text-sm font-medium hover:text-primary" href="/index.html">Home</a>
+        <a class="text-sm font-medium hover:text-primary" href="/about.html">About Us</a>
+        <a class="text-sm font-medium hover:text-primary" href="/service.html">Service</a>
+        <a class="text-sm font-medium hover:text-primary" href="/contact.html">Contact</a>
+      </nav>
+      <button class="min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-5 bg-primary text-white text-sm font-bold transition-opacity hover:opacity-90 md:flex">
+        <span class="truncate">Get a Free Quote</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- mobile menu -->
+  <div id="mobile-menu" class="md:hidden hidden border-t border-gray-200/50 dark:border-gray-800/50 bg-background-light/95 dark:bg-background-dark/95">
+    <div class="container mx-auto px-4 py-4">
+      <nav class="flex flex-col gap-2">
+        <a class="py-2 px-3 rounded hover:bg-gray-100 white:hover:bg-gray-800" href="/about.html">Home</a>
+        <a class="py-2 px-3 rounded hover:bg-gray-100 dark:hover:bg-gray-800" href="/about.html">About Us</a>
+        <a class="py-2 px-3 rounded hover:bg-gray-100 dark:hover:bg-gray-800" href="/service.html">Service</a>
+        <a class="py-2 px-3 rounded hover:bg-gray-100 dark:hover:bg-gray-800" href="/contact.html">Contact</a>
+        <div class="mt-3">
+          <button class="w-full rounded-lg h-10 bg-primary text-white font-bold">Get a Free Quote</button>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
+<main>
+<!-- HeroSection -->
+<section class="relative bg-background-light py-20 md:py-32">
+<div class="container mx-auto px-4 text-center">
+<div class="max-w-3xl mx-auto">
+<h1 class="text-text-dark text-4xl font-black leading-tight tracking-tighter md:text-6xl">Mobile App Development Services That Drive Growth</h1>
+<h2 class="mt-4 text-gray-600 text-lg font-normal leading-normal md:text-xl">We help businesses succeed through custom mobile applications tailored to your unique goals.</h2>
+</div>
+<div class="mt-8 flex justify-center gap-4">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-text-light text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<span class="truncate">Get a Quote</span>
+</button>
+</div>
+<div class="mt-16">
+<img class="rounded-xl shadow-2xl w-full max-w-4xl mx-auto" data-alt="A desk with multiple screens showing code and mobile app UI designs" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAtbpdT_vCDELjZGZG1Q-Jzt2OnaVrdzZq1eO8N5SD0Awj5fQRTH5S2G86bwlz1QiwBWvi8i3h3pVliaV0eYa5veQVllR1DNQ6UDvgoxZr9GMELe_IYTe4G0ATSh7YUxSvHkmwEsCBCZ4lEuIWpEN0wmlSBRoGTjXSWFXG6B3lapo3K2cjLKS1UNhNYcvfrOF9u15n_8i6CquEoeGcm_jmq3UI8B2_H8eCGUP91M2XNh-BjvwLvr_tEb-NFfIXLkNCuI6hHkjPRFwQ"/>
+</div>
+</div>
+</section>
+<!-- FeatureSection -->
+<section class="py-16 md:py-24 bg-white">
+<div class="container mx-auto px-4">
+<div class="max-w-4xl mx-auto text-center mb-12">
+<h2 class="text-text-dark text-3xl font-bold leading-tight tracking-tight md:text-4xl">Service Overview</h2>
+<p class="mt-4 text-gray-600 text-lg">Qodebyte transforms your ideas into powerful, high-performing mobile applications for iOS and Android. Our expert team works with you from concept to launch, ensuring your app not only looks great but also delivers tangible business results.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="flex flex-col items-center text-center gap-4 rounded-xl border border-gray-200 bg-background-light p-8">
+<div class="bg-primary/10 p-3 rounded-full text-primary">
+<span class="material-symbols-outlined" style="font-size: 32px;">shapes</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-text-dark text-xl font-bold leading-tight">Custom Solutions</h3>
+<p class="text-gray-600 text-base font-normal leading-normal">Tailored apps designed to meet your specific business needs and objectives.</p>
+</div>
+</div>
+<div class="flex flex-col items-center text-center gap-4 rounded-xl border border-gray-200 bg-background-light p-8">
+<div class="bg-primary/10 p-3 rounded-full text-primary">
+<span class="material-symbols-outlined" style="font-size: 32px;">devices</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-text-dark text-xl font-bold leading-tight">Cross-Platform</h3>
+<p class="text-gray-600 text-base font-normal leading-normal">Efficient development for both iOS and Android to reach a wider audience.</p>
+</div>
+</div>
+<div class="flex flex-col items-center text-center gap-4 rounded-xl border border-gray-200 bg-background-light p-8">
+<div class="bg-primary/10 p-3 rounded-full text-primary">
+<span class="material-symbols-outlined" style="font-size: 32px;">groups</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-text-dark text-xl font-bold leading-tight">Expert Team</h3>
+<p class="text-gray-600 text-base font-normal leading-normal">A dedicated team of skilled developers, designers, and strategists at your service.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- What's Included Section -->
+<section class="py-16 md:py-24 bg-background-light">
+<div class="container mx-auto px-4">
+<div class="text-center max-w-2xl mx-auto">
+<h2 class="text-text-dark text-3xl font-bold leading-tight tracking-tight md:text-4xl">What's Included</h2>
+<p class="mt-4 text-gray-600 text-lg">Our comprehensive mobile app development service covers every stage of the product lifecycle.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+<div class="flex flex-col gap-4 bg-white p-6 rounded-xl border border-gray-200">
+<div class="w-full aspect-video bg-center bg-no-repeat bg-cover rounded-lg" data-alt="Abstract illustration for iOS development" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBV4VHlyGnKxzrwyQnQ4OAGozLcGUAyezXtS0S-9SUiUIoHPZoBYbGL3Ki_hMX3JznC3LXLcqZ_KTXZQF5AbVSj32mX36sTUQwSmZXKCUK9OoM6DY29Qo4j9ZSWJQ-nHDSarTLGt-PWOpkVAIOQta5mb7Iq9byVlsW_vUzGSyscLlKF0g-A57834hp7IH7M5QR_AXki18h_GROICmM_DMmGqx1zVgtnT5syXszZmYLl9XW1dR6NeihNeemvh-M2Fm7rr719-Ei6B73a');"></div>
+<div>
+<h3 class="text-text-dark text-xl font-bold leading-normal">iOS Development</h3>
+<p class="text-gray-600 text-base font-normal leading-normal mt-1">Native apps for iPhone and iPad using Swift and SwiftUI.</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 bg-white p-6 rounded-xl border border-gray-200">
+<div class="w-full aspect-video bg-center bg-no-repeat bg-cover rounded-lg" data-alt="Abstract illustration for Android development" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDVByprc4CxFOhD8t0BbpQmZS0O4PZEf0oSbqNMteQCulmY2eZjGxC0WY0VrUtCGM9L20QeIHe1d0bOSliiVbbQi-zPlluISgg4rAnVwvVzXyxKqW3XIJqbaJj3wDXKD3tCeRynBegfoxO7mRs8y90VttPNOAnD9vKrHNXANHrR71-ETETml8JRb0frrAD4ihdwS0V-7r53hhhLdeVtyVBXf61LGMhHLpePj93DM6IKw5tvP0waenmiOzhFuDxAAJ-v8BGPza9SClpU');"></div>
+<div>
+<h3 class="text-text-dark text-xl font-bold leading-normal">Android Development</h3>
+<p class="text-gray-600 text-base font-normal leading-normal mt-1">High-performance native apps for the full range of Android devices.</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 bg-white p-6 rounded-xl border border-gray-200">
+<div class="w-full aspect-video bg-center bg-no-repeat bg-cover rounded-lg" data-alt="Abstract illustration for UI/UX design" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDVC5JFz5K4WwXz5wtBVhK5QlwA0CQKGdErpz-CRiG5REJGlxg70W1tx5AeYrZLWSwWOxqjvnn_xkXYW9clok_K0-5t9K3vz7uNd9z6czBBhO3CPsx6a9Cx0IRU9h3J0hsMjxt3VMSIZnzbhcUrYdInR-a-AOIICcbiYt5hn_nik5J6OAeBHY_xNaOATgqrf7B3Ah1v9OBbaWo86G3MS42_UXciuVCZV2_nL3bKnmL24IpupgesZHjx9FsecNHgl5vMfQs5mJjna3d5');"></div>
+<div>
+<h3 class="text-text-dark text-xl font-bold leading-normal">UI/UX Design</h3>
+<p class="text-gray-600 text-base font-normal leading-normal mt-1">Intuitive and beautiful interfaces that users love.</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 bg-white p-6 rounded-xl border border-gray-200">
+<div class="w-full aspect-video bg-center bg-no-repeat bg-cover rounded-lg" data-alt="Abstract illustration for backend integration" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQwlItRmqLf96JU5h_tQqM-h9d-kJPNXl-T_YcTW0inOxvrF-ogCkUa2xQf05Ns8z2Bg8upfi7HmFZVrlPYA_AFP5_JMzmeGNh3abORbpjSMNgUDd7uQ5T5XgNsLC5y-IWgPLftenenSKPzl8DM1khwAt6J3XGjAff7_OvOLEjbLgXad2_ZlVC2MmYg9XS-RdvR5YAQEtjEcaq7rJ_T8AFVzuCibRXtjWVTHJ_PhH4hSuKoGXy_90dwML-qjAs58HFTrAlQNHm8pIO');"></div>
+<div>
+<h3 class="text-text-dark text-xl font-bold leading-normal">Backend Integration</h3>
+<p class="text-gray-600 text-base font-normal leading-normal mt-1">Robust server-side logic and database management for your app.</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 bg-white p-6 rounded-xl border border-gray-200">
+<div class="w-full aspect-video bg-center bg-no-repeat bg-cover rounded-lg" data-alt="Abstract illustration for maintenance and support" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBWJJyVEDBffLYFcY9ik0zR4ZE-hipGvpNCCYUvO-OzY0AiHopTAQmVndK6W9C0K7AaPXgCbl6Ns66ybe7n2LSMtvm8TD6-SoFFMqYyFzw1hxXBiAe4-cQ6jPeazrxQ4UpdlcQWbiXhQ8t9ce3VUwuKLV_3_8k0OoUJX54HEKkWj5ll_1bp7_3SIctX6sTSoZ7mZVwFv3gEkwi9W3RjTdIFKsE43-Izry_MLJVAOeFH1nYSnZ25aV3hNJT_8h9S0NSNfsUK7_QSO5N7');"></div>
+<div>
+<h3 class="text-text-dark text-xl font-bold leading-normal">Maintenance &amp; Support</h3>
+<p class="text-gray-600 text-base font-normal leading-normal mt-1">Ongoing updates and support to keep your app running smoothly.</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 bg-white p-6 rounded-xl border border-gray-200">
+<div class="w-full aspect-video bg-center bg-no-repeat bg-cover rounded-lg" data-alt="Abstract illustration for QA testing" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBfoKGZA-OpU0QMjP6Pfzx066MQZaNvPvO-4weiJLEJlTgG1WTsCPalHY5cEpm7SC2ckm9obT_YzpxsnTTIx3rsupWk3yDFPUADjsMDG-cp-YxAmpqTdkSbQH8aymwrN81drwKQJEPywdH8FQYMU1lkTPEXquVZN8z0Wx_X8Hqg5xOC9xUw2fA0ZtnXKaqzq5gl2gWzvlhsbYwk1X4MQrEW0gCRyT7YdQ6JYPhswvjkG8I6EAHyMZtSTjvDwklCLomJY_FJQ_d5H_Qg');"></div>
+<div>
+<h3 class="text-text-dark text-xl font-bold leading-normal">QA &amp; Testing</h3>
+<p class="text-gray-600 text-base font-normal leading-normal mt-1">Rigorous testing to ensure a bug-free and flawless user experience.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Process Section -->
+<section class="py-16 md:py-24 bg-white">
+<div class="container mx-auto px-4">
+<div class="text-center max-w-2xl mx-auto">
+<h2 class="text-text-dark text-3xl font-bold leading-tight tracking-tight md:text-4xl">Our Process</h2>
+<p class="mt-4 text-gray-600 text-lg">We follow a proven, agile process to ensure your project is a success from start to finish.</p>
+</div>
+<div class="relative mt-16 max-w-3xl mx-auto">
+<div class="absolute left-1/2 -translate-x-1/2 top-0 h-full w-0.5 bg-gray-200 hidden md:block"></div>
+<div class="space-y-12">
+<div class="md:grid md:grid-cols-2 md:gap-8 items-center relative">
+<div class="md:text-right">
+<div class="inline-flex items-center justify-center size-12 rounded-full bg-primary text-text-light font-bold text-xl mb-2">1</div>
+<h3 class="text-2xl font-bold text-text-dark">Discovery</h3>
+<p class="text-gray-600 mt-1">We start by understanding your vision, goals, and target audience to create a solid project roadmap.</p>
+</div>
+<div class="hidden md:block"></div>
+<div class="absolute left-1/2 -translate-x-1/2 top-5 size-4 rounded-full bg-primary border-4 border-white hidden md:block"></div>
+</div>
+<div class="md:grid md:grid-cols-2 md:gap-8 items-center relative">
+<div class="hidden md:block"></div>
+<div>
+<div class="inline-flex items-center justify-center size-12 rounded-full bg-primary text-text-light font-bold text-xl mb-2">2</div>
+<h3 class="text-2xl font-bold text-text-dark">Design</h3>
+<p class="text-gray-600 mt-1">Our UI/UX experts craft wireframes and high-fidelity mockups for a beautiful and intuitive user experience.</p>
+</div>
+<div class="absolute left-1/2 -translate-x-1/2 top-5 size-4 rounded-full bg-primary border-4 border-white hidden md:block"></div>
+</div>
+<div class="md:grid md:grid-cols-2 md:gap-8 items-center relative">
+<div class="md:text-right">
+<div class="inline-flex items-center justify-center size-12 rounded-full bg-primary text-text-light font-bold text-xl mb-2">3</div>
+<h3 class="text-2xl font-bold text-text-dark">Develop</h3>
+<p class="text-gray-600 mt-1">Our skilled developers write clean, efficient code to bring the designs to life with robust functionality.</p>
+</div>
+<div class="hidden md:block"></div>
+<div class="absolute left-1/2 -translate-x-1/2 top-5 size-4 rounded-full bg-primary border-4 border-white hidden md:block"></div>
+</div>
+<div class="md:grid md:grid-cols-2 md:gap-8 items-center relative">
+<div class="hidden md:block"></div>
+<div>
+<div class="inline-flex items-center justify-center size-12 rounded-full bg-primary text-text-light font-bold text-xl mb-2">4</div>
+<h3 class="text-2xl font-bold text-text-dark">Deploy</h3>
+<p class="text-gray-600 mt-1">We handle the entire app store submission process, ensuring a smooth launch on iOS and Android.</p>
+</div>
+<div class="absolute left-1/2 -translate-x-1/2 top-5 size-4 rounded-full bg-primary border-4 border-white hidden md:block"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-16 md:py-24 bg-background-light">
+<div class="container mx-auto px-4">
+<div class="text-center max-w-2xl mx-auto">
+<h2 class="text-text-dark text-3xl font-bold leading-tight tracking-tight md:text-4xl">Frequently Asked Questions</h2>
+</div>
+<div class="max-w-3xl mx-auto mt-12 space-y-4">
+<details class="group p-6 bg-white rounded-xl border border-gray-200 cursor-pointer">
+<summary class="flex justify-between items-center font-bold text-lg text-text-dark">
+                                How long does it take to build a mobile app?
+                                <span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+<p class="text-gray-600 mt-4">The timeline for app development varies greatly depending on the complexity, features, and platform. A simple app might take 3-4 months, while a more complex application could take 6-12 months or longer. We provide a detailed project timeline after the initial discovery phase.</p>
+</details>
+<details class="group p-6 bg-white rounded-xl border border-gray-200 cursor-pointer">
+<summary class="flex justify-between items-center font-bold text-lg text-text-dark">
+                                How much does it cost to develop an app?
+                                <span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+<p class="text-gray-600 mt-4">App development costs can range from a few thousand dollars to hundreds of thousands, based on the scope. We offer flexible pricing models, including fixed project fees and hourly rates, and provide a transparent, detailed quote tailored to your specific requirements.</p>
+</details>
+<details class="group p-6 bg-white rounded-xl border border-gray-200 cursor-pointer">
+<summary class="flex justify-between items-center font-bold text-lg text-text-dark">
+                                Do you offer support after the app is launched?
+                                <span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+<p class="text-gray-600 mt-4">Yes, we offer ongoing maintenance and support packages to ensure your app remains up-to-date, secure, and compatible with new OS versions. Our support plans cover bug fixes, performance monitoring, and feature enhancements.</p>
+</details>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="bg-primary">
+<div class="container mx-auto px-4 py-16 md:py-24 text-center">
+<h2 class="text-text-light text-3xl font-bold leading-tight tracking-tight md:text-4xl">Ready to Build Your App?</h2>
+<p class="mt-4 text-primary/80 text-lg max-w-2xl mx-auto">Let's turn your idea into a reality. Contact us today for a free consultation and quote.</p>
+<div class="mt-8">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-white text-primary text-base font-bold leading-normal tracking-[0.015em] hover:bg-gray-100 transition-colors mx-auto">
+<span class="truncate">Get Your Free Quote</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-primary text-white" id="contact" data-aos="fade-up">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-5">
+      <div class="col-span-2 lg:col-span-2">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-3xl">hub</span>
+          <h2 class="text-xl font-bold">Qodebyte</h2>
+        </div>
+        <p class="mt-4 text-sm text-white/80 max-w-xs">Digital solutions that make you stand out.</p>
+      </div>
+      <div>
+        <h3 class="font-bold tracking-wider">Services</h3>
+        <ul class="mt-4 space-y-2 text-sm text-white/80">
+          <li><a class="hover:text-white" href="#">Web Development</a></li>
+          <li><a class="hover:text-white" href="#">Graphics Subscription</a></li>
+          <li><a class="hover:text-white" href="#">Video Editing</a></li>
+          <li><a class="hover:text-white" href="#">Branding</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold tracking-wider">Company</h3>
+        <ul class="mt-4 space-y-2 text-sm text-white/80">
+          <li><a class="hover:text-white" href="#">About Us</a></li>
+          <li><a class="hover:text-white" href="#">Portfolio</a></li>
+          <li><a class="hover:text-white" href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold tracking-wider">Contact</h3>
+        <ul class="mt-4 space-y-2 text-sm text-white/80">
+          <li><a class="hover:text-white" href="#">hello@qodebyte.com</a></li>
+          <li><a class="hover:text-white" href="#">+1 (555) 123-4567</a></li>
+        </ul>
+        <div class="flex mt-4 space-x-4">
+          <a class="text-white/80 hover:text-white" href="#"><svg fill="currentColor" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-3 7h-1.924c-.615 0-1.076.252-1.076.889v1.111h3l-.238 3h-2.762v8h-3v-8h-2v-3h2v-1.923c0-2.022 1.064-3.077 3.461-3.077h2.539v3z"></path></svg></a>
+          <a class="text-white/80 hover:text-white" href="#"><svg fill="currentColor" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616v.064c0 2.298 1.634 4.218 3.791 4.649-.418.113-.863.174-1.325.174-.304 0-.598-.03-.886-.084.618 1.933 2.411 3.328 4.545 3.364-1.623 1.274-3.666 2.032-5.891 2.032-.382 0-.76-.022-1.131-.066 2.099 1.348 4.594 2.138 7.24 2.138 8.688 0 13.44-7.203 13.44-13.448 0-.204-.005-.407-.013-.61a9.618 9.618 0 0 0 2.323-2.41z"></path></svg></a>
+          <a class="text-white/80 hover:text-white" href="#"><svg fill="currentColor" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.07 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.441 1.441 1.441 1.441-.645 1.441-1.441-.645-1.44-1.441-1.44z"></path></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-16 border-t border-white/20 pt-8 text-center text-sm text-white/80">
+      <p>© 2024 Qodebyte Digital Solution. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+</div>
+</div>
+
+
+
+<script >
+   // ----- NAV TOGGLE -----
+  const navToggle = document.getElementById('nav-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+  navToggle && navToggle.addEventListener('click', () => {
+    if (mobileMenu.classList.contains('hidden')) {
+      mobileMenu.classList.remove('hidden');
+      iconOpen.classList.add('hidden');
+      iconClose.classList.remove('hidden');
+      navToggle.setAttribute('aria-label', 'Close menu');
+    } else {
+      mobileMenu.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+      navToggle.setAttribute('aria-label', 'Open menu');
+    }
+  });
+</script>
+</body></html>

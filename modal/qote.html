@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Qodebyte - Get a Quote</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0653f9",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#0f1523",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display">
+<div class="relative flex min-h-screen w-full items-center justify-center bg-background-light dark:bg-background-dark p-4 group/design-root" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDhdPHofPJuLld8xgjVOXpuv3JSQCicUrJ-MY5U-cBdtxi1hAGQHJK0VAVtN_zefCujiA_33xyE9uIH-oH5-ra-swcPBHCUx5RFN-4zl-ljNvADIce55MCzVAU8FCMrCDPphqcJcG66zmgPzOzPD0umI3fHYFr75JwAHKR4YuvU0oBL8ym_YEe7NFTUnD2IhQQVlR08SfhW-cyiGnWqELt553sMATBwBpdg2XNhBU3ICutEFEUQkY-GMn3s8ptC663B6fLqBO8KFAc6');">
+<!-- Background Overlay -->
+<div class="absolute inset-0 bg-gray-900/30 dark:bg-black/50"></div>
+<!-- Modal Container -->
+<div class="relative w-full max-w-2xl bg-white dark:bg-[#181f2c] rounded-xl shadow-2xl m-4">
+<!-- Modal Header -->
+<div class="flex items-start justify-between p-6 border-b border-gray-200 dark:border-gray-700 rounded-t-xl">
+<div class="flex flex-col gap-1">
+<h1 class="text-2xl font-bold text-gray-900 dark:text-white">Get a Free Quote</h1>
+<p class="text-sm text-gray-500 dark:text-gray-400">Fill out the form below and we'll get back to you within 24 hours.</p>
+</div>
+<button class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 dark:hover:bg-gray-600 dark:hover:text-white rounded-lg text-sm p-1.5 ml-auto inline-flex items-center" type="button">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="p-6 space-y-6">
+<form action="#" class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+<!-- Full Name -->
+<div class="md:col-span-1">
+<label class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-300" for="full-name">Full Name</label>
+<input class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 p-3 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-primary focus:border-primary" id="full-name" placeholder="Enter your full name" type="text"/>
+</div>
+<!-- Email Address -->
+<div class="md:col-span-1">
+<label class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-300" for="email">Email Address</label>
+<input class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 p-3 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-primary focus:border-primary" id="email" placeholder="you@example.com" type="email"/>
+</div>
+<!-- Phone Number -->
+<div class="md:col-span-1">
+<label class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-300" for="phone">Phone Number</label>
+<input class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 p-3 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-primary focus:border-primary" id="phone" placeholder="Enter your phone number" type="tel"/>
+</div>
+<!-- Company Name -->
+<div class="md:col-span-1">
+<label class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-300" for="company">Company Name <span class="text-gray-400">(Optional)</span></label>
+<input class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 p-3 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-primary focus:border-primary" id="company" placeholder="Enter your company name" type="text"/>
+</div>
+<!-- Service(s) Interested In -->
+<div class="col-span-1 md:col-span-2">
+<label class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-300" for="services">Service(s) Interested In</label>
+<select class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 p-3 text-sm text-gray-900 dark:text-white focus:ring-primary focus:border-primary" id="services">
+<option selected="">Select a service</option>
+<option value="Web Development">Web Development</option>
+<option value="Graphics Design">Graphics Design</option>
+<option value="Video Editing">Video Editing</option>
+<option value="Branding">Branding</option>
+<option value="Mobile App Development">Mobile App Development</option>
+<option value="Social Media Management">Social Media Management</option>
+<option value="Software Automation">Software Automation</option>
+<option value="UI/UX Design">UI/UX Design</option>
+</select>
+</div>
+<!-- Project Details -->
+<div class="col-span-1 md:col-span-2">
+<label class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-300" for="message">Project Details / Message</label>
+<textarea class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 p-3 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-primary focus:border-primary" id="message" placeholder="Tell us more about your project..." rows="4"></textarea>
+</div>
+</form>
+</div>
+<!-- Modal Footer -->
+<div class="flex items-center p-6 space-x-2 border-t border-gray-200 dark:border-gray-700 rounded-b-xl">
+<button class="flex-1 text-white bg-primary hover:bg-primary/90 focus:ring-4 focus:outline-none focus:ring-primary/50 font-medium rounded-lg text-sm px-5 py-3 text-center dark:bg-primary dark:hover:bg-primary/90 dark:focus:ring-primary/80 transition-colors" type="button">
+                    Submit Quote
+                </button>
+</div>
+</div>
+</div>
+</body></html>
